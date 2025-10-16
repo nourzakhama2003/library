@@ -1,0 +1,107 @@
+/* You can add global styles to this file, and also import other style files */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body{
+    background-color: #f9fafb;
+}
+
+/* Toast Styles */
+.toast-container {
+  z-index: 10000 !important;
+  position: fixed !important;
+}
+
+.toast-top-left {
+  top: 20px !important;
+  left: 20px !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: auto !important;
+  max-width: 400px !important;
+}
+
+.toast-top-right {
+  top: 20px !important;
+  right: 20px !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: auto !important;
+  max-width: 400px !important;
+}
+
+/* Make sure individual toasts don't stretch */
+.ngx-toastr {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  font-weight: 500 !important;
+  padding: 15px !important;
+  min-width: 300px !important;
+  max-width: 400px !important;
+  width: auto !important;
+  margin-bottom: 10px !important;
+  position: relative !important;
+}
+
+/* Toast Icons and Colors */
+.toast-error {
+  background-color: #ef4444 !important;
+  color: white !important;
+}
+
+.toast-error::before {
+  content: "❌ ";
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+.toast-success {
+  background-color: #10b981 !important;
+  color: white !important;
+}
+
+.toast-success::before {
+  content: "✅ ";
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+.toast-warning {
+  background-color: #f59e0b !important;
+  color: white !important;
+}
+
+.toast-warning::before {
+  content: "⚠️ ";
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+.toast-info {
+  background-color: #3b82f6 !important;
+  color: white !important;
+}
+
+.toast-info::before {
+  content: "ℹ️ ";
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+/* Progress bar styling */
+.toast-progress {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Close button styling */
+.toast-close-button {
+  color: white !important;
+  font-weight: bold !important;
+  opacity: 0.8 !important;
+}
+
+.toast-close-button:hover {
+  opacity: 1 !important;
+}

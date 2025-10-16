@@ -1,0 +1,138 @@
+.accueil-container {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9fafb;
+
+  color: #1f2937;
+  min-height: 100vh;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  width: 30px;
+  margin-right: 10px;
+}
+
+.logo-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.nav-link {
+  margin: 0 1rem;
+  text-decoration: none;
+  color: #374151;
+  font-weight: 500;
+}
+
+.nav-link.active {
+  color: #f59e0b;
+}
+
+.btn-inscription {
+  background-color: #f59e0b;
+  color: #fff;
+  padding: 0.5rem 1.2rem;
+  border-radius: 25px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-inscription:hover {
+  background-color: #d97706;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin:  auto;
+  width: 85%;
+  height: 400px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.hero-text {
+  flex: 1;
+  padding-right: 2rem;
+}
+
+.hero-text h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  color: #0b84f5;
+}
+
+.hero-text p {
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.btn-commencer {
+  background-color: #0b84f5;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-commencer:hover {
+  background-color: #d97706;
+}
+
+.stars {
+  margin-top: 1rem;
+  color: #0b84f5;
+}
+
+.hero-image img {
+  width: 500px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Features Section */
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.feature-card {
+  background: #fff;
+  border-radius: 15px;
+  width: 180px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-card img {
+  width: 50px;
+  margin-bottom: 0.8rem;
+}

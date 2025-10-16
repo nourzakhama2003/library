@@ -1,0 +1,55 @@
+<div class="livre-page-container">
+  <!-- Search Section -->
+  <div class="search-section">
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <svg
+          class="search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input
+          type="text"
+          [(ngModel)]="searchItem"
+          class="search-input"
+          placeholder="Search books by title, author, or any keyword..."
+        />
+        @if(searchItem) {
+        <button
+          class="clear-search-btn"
+          (click)="clearSearch()"
+          title="Clear search"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        }
+      </div>
+
+      @if(searchItem) {
+      <div class="search-results-info">
+        <p class="results-text">
+          <span class="results-count">{{ searchItems().length }}</span>
+          book{{ searchItems().length !== 1 ? "s" : "" }} found @if(searchItem)
+          { for "<span class="search-term">{{ searchItem }}</span
+          >" }
+        </p>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Books List -->
+  <app-livre-list
+    [livres]="searchItems()"
+    (update)="addLivre($event)"
+    (delete)="onDelete($event)"
+    (add)="addLivre()"
+  ></app-livre-list>
+</div>

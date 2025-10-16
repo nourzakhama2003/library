@@ -1,0 +1,38 @@
+.footer-container {
+  background-color: #333;
+  color: #fff;
+  padding: 15px 20px;
+  position: fixed; /* Fixes it to the bottom of the viewport */
+  bottom: 0;
+  width: 100%;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px; /* Aligns with your main content */
+  margin: 0 auto;
+}
+
+.footer-content p {
+  margin: 0;
+  font-size: 0.9em;
+}
+
+.footer-link {
+  color: #ccc;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.3s;
+}
+
+.footer-link:hover {
+  color: #fff;
+}
+
+.separator {
+  color: #666;
+}

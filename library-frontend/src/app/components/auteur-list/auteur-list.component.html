@@ -1,0 +1,114 @@
+<div class="authors-container">
+  <div class="container-header">
+    <h2 class="section-title">Authors Collection</h2>
+    <button (click)="onAdd()" class="add-author-btn">
+      <svg
+        class="add-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+      >
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      Add New Author
+    </button>
+  </div>
+
+  <div class="authors-grid">
+    @for (auteur of auteurs; track $index) {
+    <div class="author-card">
+      <div class="author-photo-container">
+        @if(auteur.auteurImage) {
+        <img
+          [src]="auteur.auteurImage"
+          [alt]="auteur.prenom + ' ' + auteur.nom"
+          class="author-photo"
+        />
+        } @else {
+        <div class="default-avatar">
+          <svg
+            class="avatar-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        }
+        <div class="author-overlay">
+          <div class="author-actions">
+            <button
+              (click)="onUpdate(auteur)"
+              class="action-btn edit-btn"
+              title="Edit Author"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 20h9"></path>
+                <path
+                  d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              (click)="onDelete(auteur.id!)"
+              class="action-btn delete-btn"
+              title="Delete Author"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="3,6 5,6 21,6"></polyline>
+                <path
+                  d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                ></path>
+                <line x1="10" y1="11" x2="10" y2="17"></line>
+                <line x1="14" y1="11" x2="14" y2="17"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="author-info">
+        <h3 class="author-name">{{ auteur.prenom }} {{ auteur.nom }}</h3>
+        <p class="author-books">
+          <svg
+            class="books-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path
+              d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+            ></path>
+          </svg>
+          {{ auteur.livres?.length || 0 }} book{{
+            (auteur.livres?.length || 0) !== 1 ? "s" : ""
+          }}
+        </p>
+      </div>
+    </div>
+    }
+  </div>
+
+  @if(auteurs.length === 0) {
+  <div class="empty-state">
+    <svg
+      class="empty-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+    >
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+    <h3>No Authors Found</h3>
+    <p>Start building your authors collection by adding your first author</p>
+    <button (click)="onAdd()" class="empty-action-btn">
+      Add Your First Author
+    </button>
+  </div>
+  }
+</div>

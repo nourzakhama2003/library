@@ -1,0 +1,17 @@
+#front
+node_modules/
+enviornment/
+dist/
+
+
+#back
+target/
+application.properties
+
+#security
+config/
+
+
+#ide
+.vscode/
+.idea/
